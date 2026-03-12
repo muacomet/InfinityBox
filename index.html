@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>InfinityBox</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HUD -->
+  <div id="hud">
+    <span id="touch-count">0번째 상자</span>
+    <span id="fail-count">0번째 강화실패</span>
+  </div>
+
+  <!-- 메인 게임 영역 -->
+  <div id="game-area">
+    <!-- 파티클 캔버스 -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- 날아가는 상자 컨테이너 -->
+    <div id="fly-container"></div>
+
+    <!-- 플로팅 텍스트 컨테이너 -->
+    <div id="float-container"></div>
+
+    <!-- 메인 상자 -->
+    <div id="box-wrapper">
+      <img id="main-box" src="assets/sprites/box/box1.png" alt="상자" draggable="false" />
+    </div>
+
+    <!-- 도감 버튼 -->
+    <button id="collection-btn" aria-label="도감">도감</button>
+  </div>
+
+  <!-- ===== 팝업: 강화 결과 ===== -->
+  <div id="popup-overlay" class="hidden">
+    <div id="popup">
+      <!-- 획득 연출 (성공 시) -->
+      <div id="get-view" class="hidden">
+        <img id="box-result" src="" alt="획득한 상자" />
+      </div>
+
+      <!-- 엔딩 이미지 (특정 실패 루트) -->
+      <div id="ending-image-wrap" class="hidden">
+        <img id="ending-image" src="" alt="엔딩" />
+        <p id="ending-head"></p>
+        <p id="ending-body"></p>
+      </div>
+
+      <!-- 질문 + 선택지 -->
+      <div id="question-wrap">
+        <p id="head-text"></p>
+        <div id="btn-group">
+          <button class="choice-btn" data-idx="1"></button>
+          <button class="choice-btn" data-idx="2"></button>
+          <button class="choice-btn" data-idx="3"></button>
+          <button class="choice-btn" data-idx="4"></button>
+          <button class="choice-btn" data-idx="5"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 도감 팝업 ===== -->
+  <div id="collection-overlay" class="hidden">
+    <div id="collection-panel">
+      <button id="collection-close">✕</button>
+      <h2>상자 도감</h2>
+      <div id="collection-grid"></div>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
